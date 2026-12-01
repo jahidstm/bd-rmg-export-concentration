@@ -1,0 +1,60 @@
+table fact_rmg
+	lineageTag: ffbd1aa6-305b-4473-bbce-18b3c873b094
+
+	measure 'RMG Export' = SUM(fact_rmg[rmg])
+		formatString: #,0.0
+		lineageTag: bcf4d70b-0a7f-4249-8df3-e20642c8dcba
+
+	measure 'Total Export' = SUM(fact_rmg[total_export])
+		formatString: #,0.0
+		lineageTag: 0e8ad012-769d-43f2-be67-df2022687a48
+
+	measure 'RMG % of Exports' = CALCULATE(DIVIDE([RMG Export], [Total Export]), dim_year[fy_start] = MAX(dim_year[fy_start]))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: f21828c5-0aa9-414e-840e-d59dc6b96fed
+
+	measure 'RMG Growth' = VAR y = MAX(dim_year[fy_start]) VAR cur = CALCULATE([RMG Export], dim_year[fy_start] = y) VAR prev = CALCULATE([RMG Export], REMOVEFILTERS(dim_year), dim_year[fy_start] = y - 1) RETURN IF(prev > 0 && cur > 0, cur / prev - 1)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 5e8888b9-8e16-4dab-be06-96ea299626e8
+
+	measure 'RMG CAGR' = VAR f = MIN(fact_rmg[fy_start]) VAR l = MAX(fact_rmg[fy_start]) VAR a = CALCULATE([RMG Export], dim_year[fy_start] = f) VAR b = CALCULATE([RMG Export], dim_year[fy_start] = l) RETURN IF(l > f && a > 0, (b / a) ^ (1 / (l - f)) - 1)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 8fd44805-531d-4475-a91e-9b6d1c52adc1
+
+	column fy
+		dataType: string
+		lineageTag: f0946410-433c-4513-9aa7-455cf64d43e3
+		summarizeBy: none
+		sourceColumn: fy
+
+	column fy_start
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b3a9030-73c2-4280-baa0-45a1c7575595
+		summarizeBy: none
+		sourceColumn: fy_start
+
+	column rmg
+		dataType: double
+		lineageTag: 9a9a275b-3faa-4cec-9d8e-2ef1efb94955
+		summarizeBy: none
+		sourceColumn: rmg
+
+	column total_export
+		dataType: double
+		lineageTag: 070a44ca-6b40-4a60-b70a-78f48677ce83
+		summarizeBy: none
+		sourceColumn: total_export
+
+	partition fact_rmg = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("c:\Users\user\Documents\Projects\data_analytics\bd-rmg-export-concentration\powerbi\data\fact_rmg.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"fy", type text}, {"fy_start", Int64.Type}, {"rmg", type number}, {"total_export", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

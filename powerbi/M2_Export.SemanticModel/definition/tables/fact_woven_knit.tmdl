@@ -1,0 +1,64 @@
+table fact_woven_knit
+	lineageTag: 650c885d-fe67-442f-87aa-be29f5b41ff8
+
+	measure 'Woven Export' = SUM(fact_woven_knit[woven])
+		formatString: #,0.0
+		lineageTag: ecece0d3-546b-414c-abb7-644167651e8d
+
+	measure 'Knit Export' = SUM(fact_woven_knit[knit])
+		formatString: #,0.0
+		lineageTag: 5309561b-8bd3-43cb-94fe-78a1c7908051
+
+	measure 'Knit Share' = CALCULATE(DIVIDE([Knit Export], [Woven Export] + [Knit Export]), dim_year[fy_start] = MAX(dim_year[fy_start]))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 814619c0-eb3f-4394-bf6e-be5e381d8317
+
+	measure 'Woven Share' = CALCULATE(DIVIDE([Woven Export], [Woven Export] + [Knit Export]), dim_year[fy_start] = MAX(dim_year[fy_start]))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 616427f9-c995-4f8d-ab96-534674871e00
+
+	measure 'Knit CAGR' = VAR f = MIN(fact_woven_knit[fy_start]) VAR l = MAX(fact_woven_knit[fy_start]) VAR a = CALCULATE([Knit Export], dim_year[fy_start] = f) VAR b = CALCULATE([Knit Export], dim_year[fy_start] = l) RETURN IF(l > f && a > 0, (b / a) ^ (1 / (l - f)) - 1)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 00eceba7-4330-42d6-889b-7b4f97144a07
+
+	measure 'Woven CAGR' = VAR f = MIN(fact_woven_knit[fy_start]) VAR l = MAX(fact_woven_knit[fy_start]) VAR a = CALCULATE([Woven Export], dim_year[fy_start] = f) VAR b = CALCULATE([Woven Export], dim_year[fy_start] = l) RETURN IF(l > f && a > 0, (b / a) ^ (1 / (l - f)) - 1)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 99567e05-d670-4620-831b-bad33a79891a
+
+	column fy
+		dataType: string
+		lineageTag: 638e7179-6103-46b2-973f-1045b27a030f
+		summarizeBy: none
+		sourceColumn: fy
+
+	column fy_start
+		dataType: int64
+		formatString: 0
+		lineageTag: c206d7c3-c5f7-4579-a078-4eeba668224b
+		summarizeBy: none
+		sourceColumn: fy_start
+
+	column woven
+		dataType: double
+		lineageTag: 46d6d7b9-7340-40de-84f6-e70987e5d3c5
+		summarizeBy: none
+		sourceColumn: woven
+
+	column knit
+		dataType: double
+		lineageTag: 9f40f9ad-cc23-41e5-a6e6-644370a1ccea
+		summarizeBy: none
+		sourceColumn: knit
+
+	partition fact_woven_knit = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("c:\Users\user\Documents\Projects\data_analytics\bd-rmg-export-concentration\powerbi\data\fact_woven_knit.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"fy", type text}, {"fy_start", Int64.Type}, {"woven", type number}, {"knit", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

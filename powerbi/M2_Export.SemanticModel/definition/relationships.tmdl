@@ -1,0 +1,16 @@
+relationship fact_rmg_year
+	fromColumn: fact_rmg.fy
+	toColumn: dim_year.fy
+
+relationship fact_woven_knit_year
+	fromColumn: fact_woven_knit.fy
+	toColumn: dim_year.fy
+
+relationship fact_products_year
+	fromColumn: fact_products.fy
+	toColumn: dim_year.fy
+
+relationship fact_markets_year
+	fromColumn: fact_markets.fy
+	toColumn: dim_year.fy
+

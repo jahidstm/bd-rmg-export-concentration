@@ -1,0 +1,80 @@
+table fact_markets
+	lineageTag: 9e55cff0-acd7-47a6-a27e-0b3780a1212a
+
+	measure 'Market Export' = SUM(fact_markets[total])
+		formatString: #,0.0
+		lineageTag: 99af9db4-3a68-430f-8106-a16333660eaa
+
+	measure 'Market Share' = CALCULATE(DIVIDE([Market Export], CALCULATE([Market Export], REMOVEFILTERS(fact_markets[market], fact_markets[block], fact_markets[is_aggregate]))), dim_year[fy_start] = MAX(dim_year[fy_start]))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: b806ecff-2f23-496c-967e-44cd0ef9f64b
+
+	measure 'Market HHI' = CALCULATE(IF(NOT ISBLANK([Market Export]), SUMX(ALL(fact_markets[market]), (100 * DIVIDE([Market Export], CALCULATE([Market Export], REMOVEFILTERS(fact_markets[market], fact_markets[block], fact_markets[is_aggregate])))) ^ 2)), dim_year[fy_start] = MAX(dim_year[fy_start]))
+		formatString: #,0
+		lineageTag: 4ab0fbed-30df-4a29-acce-c0c477a6732e
+
+	measure 'Market HHI EU as One' = CALCULATE(IF(NOT ISBLANK([Market Export]), SUMX(ALL(fact_markets[block]), (100 * DIVIDE([Market Export], CALCULATE([Market Export], REMOVEFILTERS(fact_markets[market], fact_markets[block], fact_markets[is_aggregate])))) ^ 2)), dim_year[fy_start] = MAX(dim_year[fy_start]))
+		formatString: #,0
+		lineageTag: c0b60b9a-3504-4d7d-ab1f-1559ca8bef17
+
+	measure 'EU + USA Share' = CALCULATE([Market Share], fact_markets[block] IN {"EU", "USA"})
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 78b63b4b-a46b-4103-8240-1b08b4047f39
+
+	measure 'Non-traditional Share' = CALCULATE([Market Share], fact_markets[block] = "Non-traditional")
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 687fb732-d10c-4dc7-8de4-06b879654959
+
+	measure 'Market Growth' = VAR f = CALCULATE(MIN(fact_markets[fy_start]), ALLSELECTED(dim_year)) VAR l = CALCULATE(MAX(fact_markets[fy_start]), ALLSELECTED(dim_year)) VAR a = CALCULATE([Market Export], REMOVEFILTERS(dim_year), dim_year[fy_start] = f) VAR b = CALCULATE([Market Export], REMOVEFILTERS(dim_year), dim_year[fy_start] = l) RETURN IF(l > f && a > 0 && b > 0, b / a - 1)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 20ce84e0-d217-4662-b433-bb5da40f800b
+
+	column fy
+		dataType: string
+		lineageTag: 695e717e-23fa-4e7a-96fb-a2085f4b1bb5
+		summarizeBy: none
+		sourceColumn: fy
+
+	column fy_start
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c70e5ce-a9ea-48f0-9a30-2639f25f7162
+		summarizeBy: none
+		sourceColumn: fy_start
+
+	column market
+		dataType: string
+		lineageTag: b432c65a-ecb1-4b38-a788-70cbb55c57af
+		summarizeBy: none
+		sourceColumn: market
+
+	column block
+		dataType: string
+		lineageTag: 82ae588f-b641-4df6-9ab3-829978115611
+		summarizeBy: none
+		sourceColumn: block
+
+	column total
+		dataType: double
+		lineageTag: 1e901769-bcf7-4ace-8783-ff1fbf399b07
+		summarizeBy: none
+		sourceColumn: total
+
+	column is_aggregate
+		dataType: boolean
+		lineageTag: 43ac0a8c-0bb9-46c1-9fc9-a8eee0268d3e
+		summarizeBy: none
+		sourceColumn: is_aggregate
+
+	partition fact_markets = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("c:\Users\user\Documents\Projects\data_analytics\bd-rmg-export-concentration\powerbi\data\fact_markets.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"fy", type text}, {"fy_start", Int64.Type}, {"market", type text}, {"block", type text}, {"total", type number}, {"is_aggregate", type logical}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

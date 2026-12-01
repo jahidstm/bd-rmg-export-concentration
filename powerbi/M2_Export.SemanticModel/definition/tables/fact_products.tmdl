@@ -1,0 +1,56 @@
+table fact_products
+	lineageTag: e0dcf771-6619-49e1-bd89-d299cb91320d
+
+	measure 'Product Export' = SUM(fact_products[value])
+		formatString: #,0.0
+		lineageTag: f6c383f6-4f16-4537-845a-2c941db75748
+
+	measure 'Product Share' = CALCULATE(DIVIDE([Product Export], CALCULATE([Product Export], REMOVEFILTERS(fact_products[product]))), dim_year[fy_start] = MAX(dim_year[fy_start]))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: da25a201-a457-4756-bab3-3f4e11aa3630
+
+	measure 'Product HHI' = CALCULATE(IF(NOT ISBLANK([Product Export]), SUMX(ALL(fact_products[product]), (100 * DIVIDE([Product Export], CALCULATE([Product Export], REMOVEFILTERS(fact_products[product])))) ^ 2)), dim_year[fy_start] = MAX(dim_year[fy_start]))
+		formatString: #,0
+		lineageTag: 31386397-91ae-4b8e-9f9c-9cc991129dda
+
+	measure 'Trousers + T-shirts Share' = CALCULATE(DIVIDE(CALCULATE([Product Export], fact_products[product] IN {"Trousers", "T-Shirts & Knitted shirts"}), CALCULATE([Product Export], REMOVEFILTERS(fact_products[product]))), dim_year[fy_start] = MAX(dim_year[fy_start]))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 07db9fe5-5b5f-4556-a600-cbf3ea782c61
+
+	column fy
+		dataType: string
+		lineageTag: 40625632-71c2-455d-b490-17af4895b84b
+		summarizeBy: none
+		sourceColumn: fy
+
+	column fy_start
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d9a0eed-d501-4ec2-ac8f-def5f09d631a
+		summarizeBy: none
+		sourceColumn: fy_start
+
+	column product
+		dataType: string
+		lineageTag: 8c2259c6-c32c-4a2c-882b-606f52fd7d13
+		summarizeBy: none
+		sourceColumn: product
+
+	column value
+		dataType: double
+		lineageTag: e12fbc07-0b07-4d27-aaf4-c3dd5053218e
+		summarizeBy: none
+		sourceColumn: value
+
+	partition fact_products = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("c:\Users\user\Documents\Projects\data_analytics\bd-rmg-export-concentration\powerbi\data\fact_products.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"fy", type text}, {"fy_start", Int64.Type}, {"product", type text}, {"value", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

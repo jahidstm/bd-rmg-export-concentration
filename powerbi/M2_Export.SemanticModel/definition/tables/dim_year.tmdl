@@ -1,0 +1,30 @@
+table dim_year
+	lineageTag: 27c6bf11-5b4a-4706-9dfa-5465d09e0685
+
+	column fy
+		dataType: string
+		isKey
+		lineageTag: 6192e98c-4edb-4c90-abc6-5f4393f3bac6
+		summarizeBy: none
+		sourceColumn: fy
+		sortByColumn: fy_start
+
+	column fy_start
+		dataType: int64
+		formatString: 0
+		lineageTag: 768c1ba3-f1f4-4761-aeed-eb0385485506
+		summarizeBy: none
+		sourceColumn: fy_start
+
+	partition dim_year = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("c:\Users\user\Documents\Projects\data_analytics\bd-rmg-export-concentration\powerbi\data\dim_year.csv"),[Delimiter=",", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"fy", type text}, {"fy_start", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
