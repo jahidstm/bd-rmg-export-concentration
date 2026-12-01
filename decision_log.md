@@ -24,7 +24,7 @@ out of the repository. Counts below come from `scripts/01_profile.py` and `scrip
 - Woven + knit equals total RMG in table 1 (maximum difference 0.0), and table 1 matches table 0 within 0.01.
 - Markets: the 27 EU countries add up to the EU sub-total, the 16 non-traditional rows to their sub-total, and
   EU + USA + UK + Canada + non-traditional to the grand total, each within 0.07 million USD.
-- The market grand total matches RMG export in table 0 for all three years (for example 38701.2 vs 38701.15).
+- The market grand total matches RMG export in table 0 for all three years, within rounding.
 
 ## Issues found
 
