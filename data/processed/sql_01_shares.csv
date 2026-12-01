@@ -1,0 +1,220 @@
+kind,fy,item,share_pct
+block,2023-24,EU,49.98
+block,2023-24,USA,18.34
+block,2023-24,Non-traditional,16.86
+block,2023-24,UK,11.6
+block,2023-24,Canada,3.21
+block,2024-25,EU,50.1
+block,2024-25,USA,19.18
+block,2024-25,Non-traditional,16.36
+block,2024-25,UK,11.05
+block,2024-25,Canada,3.31
+block,2025-26,EU,49.25
+block,2025-26,USA,20.01
+block,2025-26,Non-traditional,15.93
+block,2025-26,UK,11.34
+block,2025-26,Canada,3.47
+market,2023-24,USA,18.34
+market,2023-24,Germany,12.51
+market,2023-24,UK,11.6
+market,2023-24,Spain,9.33
+market,2023-24,France,5.61
+market,2023-24,Netherlands,4.77
+market,2023-24,Poland,4.28
+market,2023-24,Italy,4.05
+market,2023-24,Canada,3.21
+market,2023-24,Japan,3.0
+market,2023-24,Denmark,2.71
+market,2023-24,Other Countries,2.46
+market,2023-24,Australia,2.22
+market,2023-24,Sweden,1.83
+market,2023-24,India,1.52
+market,2023-24,Belgium,1.44
+market,2023-24,Korea Rep.,1.22
+market,2023-24,Russia,1.01
+market,2023-24,Turkey,0.99
+market,2023-24,Mexico,0.78
+market,2023-24,Czech Republic,0.74
+market,2023-24,UAE,0.72
+market,2023-24,Ireland,0.69
+market,2023-24,China,0.6
+market,2023-24,Malaysia,0.59
+market,2023-24,Hungary,0.49
+market,2023-24,Saudi Arabia,0.42
+market,2023-24,Brazil,0.38
+market,2023-24,Chile,0.38
+market,2023-24,Romania,0.37
+market,2023-24,South Africa,0.29
+market,2023-24,Portugal,0.28
+market,2023-24,New Zealand,0.27
+market,2023-24,Slovakia,0.19
+market,2023-24,Slovenia,0.17
+market,2023-24,Croatia,0.16
+market,2023-24,Greece,0.14
+market,2023-24,Austria,0.12
+market,2023-24,Finland,0.08
+market,2023-24,Luxembourg,0.02
+market,2023-24,Latvia,0.01
+market,2023-24,Cyprus,0.01
+market,2023-24,Malta,0.0
+market,2023-24,Lithuania,0.0
+market,2023-24,Estonia,0.0
+market,2023-24,Bulgaria,0.0
+market,2024-25,USA,19.18
+market,2024-25,Germany,12.58
+market,2024-25,UK,11.05
+market,2024-25,Spain,8.64
+market,2024-25,France,5.48
+market,2024-25,Netherlands,5.31
+market,2024-25,Poland,4.32
+market,2024-25,Italy,3.91
+market,2024-25,Canada,3.31
+market,2024-25,Japan,3.01
+market,2024-25,Denmark,2.65
+market,2024-25,Other Countries,2.38
+market,2024-25,Australia,2.07
+market,2024-25,Sweden,1.96
+market,2024-25,India,1.64
+market,2024-25,Belgium,1.4
+market,2024-25,Turkey,1.14
+market,2024-25,Korea Rep.,1.05
+market,2024-25,Mexico,0.85
+market,2024-25,Russia,0.83
+market,2024-25,Czech Republic,0.82
+market,2024-25,Ireland,0.64
+market,2024-25,UAE,0.59
+market,2024-25,Romania,0.58
+market,2024-25,China,0.57
+market,2024-25,Malaysia,0.48
+market,2024-25,Hungary,0.44
+market,2024-25,Brazil,0.43
+market,2024-25,Saudi Arabia,0.41
+market,2024-25,Chile,0.4
+market,2024-25,Slovenia,0.29
+market,2024-25,South Africa,0.28
+market,2024-25,Portugal,0.27
+market,2024-25,New Zealand,0.24
+market,2024-25,Slovakia,0.21
+market,2024-25,Austria,0.17
+market,2024-25,Croatia,0.16
+market,2024-25,Greece,0.14
+market,2024-25,Finland,0.08
+market,2024-25,Cyprus,0.01
+market,2024-25,Luxembourg,0.01
+market,2024-25,Bulgaria,0.0
+market,2024-25,Malta,0.0
+market,2024-25,Lithuania,0.0
+market,2024-25,Latvia,0.0
+market,2024-25,Estonia,0.0
+market,2025-26,USA,20.01
+market,2025-26,UK,11.34
+market,2025-26,Germany,11.32
+market,2025-26,Spain,9.31
+market,2025-26,Netherlands,5.61
+market,2025-26,France,5.09
+market,2025-26,Poland,4.82
+market,2025-26,Italy,3.67
+market,2025-26,Canada,3.47
+market,2025-26,Japan,2.93
+market,2025-26,Denmark,2.43
+market,2025-26,Other Countries,2.4
+market,2025-26,Sweden,2.0
+market,2025-26,Australia,1.91
+market,2025-26,India,1.47
+market,2025-26,Belgium,1.36
+market,2025-26,Turkey,1.04
+market,2025-26,Korea Rep.,0.95
+market,2025-26,Czech Republic,0.81
+market,2025-26,Mexico,0.77
+market,2025-26,UAE,0.7
+market,2025-26,China,0.68
+market,2025-26,Russia,0.59
+market,2025-26,Ireland,0.59
+market,2025-26,Malaysia,0.56
+market,2025-26,Brazil,0.51
+market,2025-26,Saudi Arabia,0.5
+market,2025-26,Hungary,0.48
+market,2025-26,Romania,0.47
+market,2025-26,Chile,0.39
+market,2025-26,Slovenia,0.37
+market,2025-26,South Africa,0.31
+market,2025-26,Portugal,0.27
+market,2025-26,New Zealand,0.22
+market,2025-26,Austria,0.19
+market,2025-26,Slovakia,0.19
+market,2025-26,Greece,0.14
+market,2025-26,Finland,0.08
+market,2025-26,Croatia,0.03
+market,2025-26,Cyprus,0.01
+market,2025-26,Latvia,0.01
+market,2025-26,Luxembourg,0.01
+market,2025-26,Bulgaria,0.01
+market,2025-26,Malta,0.0
+market,2025-26,Lithuania,0.0
+market,2025-26,Estonia,0.0
+product,2015-16,Trousers,36.19
+product,2015-16,T-Shirts & Knitted shirts,24.53
+product,2015-16,Other RMG,12.82
+product,2015-16,Sweaters,11.33
+product,2015-16,Shirts & Blouses,10.95
+product,2015-16,Underwear,4.17
+product,2016-17,Trousers,35.32
+product,2016-17,T-Shirts & Knitted shirts,23.59
+product,2016-17,Other RMG,14.05
+product,2016-17,Sweaters,11.94
+product,2016-17,Shirts & Blouses,10.37
+product,2016-17,Underwear,4.72
+product,2017-18,Trousers,35.39
+product,2017-18,T-Shirts & Knitted shirts,23.37
+product,2017-18,Other RMG,15.07
+product,2017-18,Sweaters,12.0
+product,2017-18,Shirts & Blouses,9.56
+product,2017-18,Underwear,4.61
+product,2018-19,Trousers,34.44
+product,2018-19,T-Shirts & Knitted shirts,23.15
+product,2018-19,Other RMG,15.79
+product,2018-19,Sweaters,12.47
+product,2018-19,Shirts & Blouses,9.35
+product,2018-19,Underwear,4.81
+product,2019-20,Trousers,33.5
+product,2019-20,T-Shirts & Knitted shirts,22.45
+product,2019-20,Other RMG,17.56
+product,2019-20,Sweaters,12.87
+product,2019-20,Shirts & Blouses,8.76
+product,2019-20,Underwear,4.86
+product,2020-21,Trousers,33.96
+product,2020-21,T-Shirts & Knitted shirts,23.01
+product,2020-21,Other RMG,17.95
+product,2020-21,Sweaters,12.88
+product,2020-21,Shirts & Blouses,6.51
+product,2020-21,Underwear,5.69
+product,2021-22,Trousers,34.04
+product,2021-22,T-Shirts & Knitted shirts,23.13
+product,2021-22,Other RMG,17.6
+product,2021-22,Sweaters,13.24
+product,2021-22,Shirts & Blouses,6.49
+product,2021-22,Underwear,5.5
+product,2022-23,Trousers,32.54
+product,2022-23,T-Shirts & Knitted shirts,22.89
+product,2022-23,Other RMG,17.99
+product,2022-23,Sweaters,12.95
+product,2022-23,Shirts & Blouses,8.35
+product,2022-23,Underwear,5.28
+product,2023-24,Trousers,32.99
+product,2023-24,T-Shirts & Knitted shirts,21.39
+product,2023-24,Other RMG,18.49
+product,2023-24,Sweaters,13.34
+product,2023-24,Shirts & Blouses,8.11
+product,2023-24,Underwear,5.67
+product,2024-25,Trousers,32.99
+product,2024-25,T-Shirts & Knitted shirts,21.72
+product,2024-25,Other RMG,18.99
+product,2024-25,Sweaters,13.02
+product,2024-25,Shirts & Blouses,7.74
+product,2024-25,Underwear,5.54
+product,2025-26,Trousers,33.16
+product,2025-26,T-Shirts & Knitted shirts,21.04
+product,2025-26,Other RMG,19.78
+product,2025-26,Sweaters,13.33
+product,2025-26,Shirts & Blouses,7.32
+product,2025-26,Underwear,5.37

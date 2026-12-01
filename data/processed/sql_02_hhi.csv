@@ -1,0 +1,21 @@
+measure,fy,hhi,items
+market (each country),2023-24,857.0,46
+market (each country),2024-25,868.0,46
+market (each country),2025-26,889.0,46
+market (without Other Countries),2023-24,894.0,45
+market (without Other Countries),2024-25,905.0,45
+market (without Other Countries),2025-26,927.0,45
+market block (EU as one),2023-24,3264.0,5
+market block (EU as one),2024-25,3278.0,5
+market block (EU as one),2025-26,3220.0,5
+product (5 named + other),2015-16,2342.0,6
+product (5 named + other),2016-17,2274.0,6
+product (5 named + other),2017-18,2282.0,6
+product (5 named + other),2018-19,2237.0,6
+product (5 named + other),2019-20,2200.0,6
+product (5 named + other),2020-21,2245.0,6
+product (5 named + other),2021-22,2251.0,6
+product (5 named + other),2022-23,2172.0,6
+product (5 named + other),2023-24,2164.0,6
+product (5 named + other),2024-25,2181.0,6
+product (5 named + other),2025-26,2194.0,6
