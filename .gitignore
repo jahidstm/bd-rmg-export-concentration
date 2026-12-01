@@ -1,0 +1,22 @@
+# BGMEA tables are copyrighted: raw pages and anything holding USD values stay local
+data/raw/*
+!data/raw/.gitkeep
+data/processed/clean_*
+powerbi/data/
+excel/*_full.xlsx
+
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.env
+*.env
+pgpass.conf
+~$*
+*.pbix
+*.tmp
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+TASKS.md
+.DS_Store
+Thumbs.db
+desktop.ini
