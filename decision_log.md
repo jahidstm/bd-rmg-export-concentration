@@ -47,7 +47,7 @@ out of the repository. Counts below come from `scripts/01_profile.py` and `scrip
 | 4 | Add "Other RMG" = RMG export minus the five listed products | Shares need the full RMG total, otherwise the five products always add to 100% | 11 rows added | Leave the five products alone |
 | 5 | Keep only market value rows; drop sub-totals, percentage rows and growth rows | They can be recomputed and would double count | 138 rows kept (46 markets x 3 years) | Keep BGMEA's percentages |
 | 6 | Group markets as EU, USA, UK, Canada, Non-traditional, as BGMEA does | The business question uses these groups | 138 | Group by continent |
-| 7 | Keep "Other Countries" as one market, flagged `is_aggregate` | Its parts are not published. Treated as one market it makes the market HHI slightly too high; the effect is checked in the analysis | 3 | Drop it from the HHI |
+| 7 | Keep "Other Countries" as one market, flagged `is_aggregate` | Its parts are not published. Counted as one market it raises the HHI by at most its squared share (5.8 points in FY2025-26). Dropping it would raise the HHI more (889 to 927), because the other shares grow | 3 | Drop it from the HHI |
 | 8 | Leave out FY2026-27 (July to October only) | A part year is not comparable with full years | Tables 5 and 6 | Annualise it |
 | 9 | Keep values in million USD, not adjusted for inflation | Shares and HHI do not depend on the price level; growth rates are nominal and are labelled so | All | Deflate with a US price index |
 
